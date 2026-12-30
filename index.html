@@ -1,152 +1,279 @@
+
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="pt-BR">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Portfólio de Victor Santana - Analytics Engineer, projetos de dados, Python, ETL e inteligência artificial.">
+
     <title>Victor Santana - Portfólio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-	body {
-		background-color: #161616;
-		color: #f9f9f9;
-		font-family: 'Montserrat', sans-serif;
-		background: linear-gradient(to right, #1e1e20, #0f0f0f);
-	}
-	  
-	h1 {
-		color: #f0f0f0;
-		text-align: center;
-		margin-top: 50px;
-		font-weight: 700;
-		font-size: 3rem;
-		letter-spacing: 2px;
-	}
-		
-	.box {
-		width: 650px;
-		height: 100px;
-		margin: 30px auto;
-		background-color: #f0f0f0;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		cursor: pointer; 
-		color: #333333;
-		border: 2px solid #000000;
-		border-radius: 10px;
-		box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
-		transition: transform 0.2s ease-in-out;
-	}
+        /* Configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-	.box h2 {
-		font-size: 1.75rem;
-		font-weight: 600;
-		margin: 5px;
-		padding: 0;
-	}
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1e20, #0f0f0f);
+            color: #f9f9f9;
+            font-family: 'Montserrat', sans-serif;
+            padding: 40px 20px 60px;
+        }
 
-	.box:hover {
-		transform: translateY(-5px);
-		background-color: #c8c8c8;
-	}
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
 
-	.small-box {
-		width: 100px;
-		height: 50px;
-		margin-top: 1px;
-		margin-left: 10px;
-		margin-right: 10px;
-		background-color: #f0f0f0;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		cursor: pointer;
-		color: #333333;
-		border: 2px inset #000000;
-		border-radius: 10px;
-	}
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #f0f0f0;
+            margin-bottom: 25px;
+        }
 
-	.small-box:hover {
-		background-color: #c8c8c8;
-	}
-	
-	.wrapper {
-        display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		margin-top: 40px;
-		gap: 20px;
-	}
-	
-	.wrapper-small {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		flex-wrap: wrap;
-		margin-top: 10px;
-	}
+        /* Links sociais */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 55px;
+        }
 
-	.wrapper > * {
-		margin: 15px;
-	}
+        .social-button {
+            width: 175px;
+            padding: 13px 20px;
+            background-color: #252525;
+            color: #f0f0f0;
+            border: 1px solid #454545;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
 
-	@media only screen and (max-width: 600px) {
-		.box {
-			width: 80%;
-			font-size: 
-		}
+        .social-button:hover {
+            background-color: #383838;
+            border-color: #888888;
+            transform: translateY(-3px);
+        }
 
-		.wrapper {
-			margin-top: 20px;
-		}
+        /* Título do portfólio */
+        .portfolio-title {
+            text-align: center;
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            font-weight: 700;
+            color: #f0f0f0;
+            margin-bottom: 40px;
+        }
 
-		.wrapper > * {
-			margin: 10px;
-		}
+        .subtitle {
+            text-align: center;
+            color: #a5a5a5;
+            font-size: 0.95rem;
+            margin-top: -25px;
+            margin-bottom: 40px;
+        }
 
-		.small-box {
-			width: 70px;
-			height: 40px;
-			margin: 5px;
-			font-size: 0.8rem;
-		}
+        /* Área dos projetos */
+        .projects {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            width: 100%;
+            max-width: 750px;
+            margin: 0 auto;
+        }
 
-		.box h2 {
-			font-size: 1.65rem;
-		}
-	}
+        /* Cartões dos projetos */
+        .project-card {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            width: 100%;
+            min-height: 105px;
+            padding: 20px 25px;
+
+            background: linear-gradient(135deg, #f0f0f0, #dcdcdc);
+            color: #292929;
+
+            border: 1px solid #bcbcbc;
+            border-radius: 12px;
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .project-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .project-card:hover {
+            background: linear-gradient(135deg, #ffffff, #c8c8c8);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-card:focus-visible,
+        .social-button:focus-visible {
+            outline: 3px solid #8ab4f8;
+            outline-offset: 4px;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #777777;
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            body {
+                padding: 30px 15px 40px;
+            }
+
+            .social-links {
+                gap: 10px;
+                margin-bottom: 45px;
+            }
+
+            .social-button {
+                width: 145px;
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .projects {
+                gap: 16px;
+            }
+
+            .project-card {
+                min-height: 90px;
+                padding: 18px 15px;
+            }
+
+            .project-card h3 {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .social-button {
+                width: 100%;
+            }
+
+            .project-card h3 {
+                font-size: 0.95rem;
+            }
+        }
     </style>
-<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-	<h1>Victor Santana</h1>
-	<div class="wrapper-small">
-		<div class="small-box" onclick="window.open('https://www.linkedin.com/in/victor-santana-70a843284/', '_blank')" style="width: 175px;">
-			<h2>LinkedIn</h2>
-		</div>
-		<div class="small-box" onclick="window.open('https://github.com/VictorLSantana', '_blank')" style="width: 175px;">
-			<h2>GitHub</h2>
-		</div>
-	</div>
-	<h1>Portfólio de Analytics Engineer</h1>
-	<div class="wrapper">
-		<div class="box" onclick="window.open('https://github.com/VictorLSantana/jogo-cobrina-redeNeural', '_blank')">
-			<h2>Treinando Rede Neural no Jogo da Cobrinha</h2>
-		</div>
-		<div class="box" onclick="window.open('https://github.com/VictorLSantana/bitCoin-simulation', '_blank')">
-			<h2>Mineração de Blocos</h2>
-		</div>
-        <div class="box" onclick="window.open('https://github.com/VictorLSantana/ETL-filmes', '_blank')">
-            <h2>Pipeline ETL</h2>
-        </div>
-        <div class="box" onclick="window.open('https://github.com/VictorLSantana/simulacao-album-copa', '_blank')">
-            <h2>Simulação do Álbum da Copa 2026</h2>
-        </div>
-		<div class="box" onclick="window.open('https://github.com/VictorLSantana/PNS2019_UF52', '_blank')">
-			<h2>Relatório sobre a PNS2019</h2>
-		</div>
-	</div>
+
+    <header>
+        <h1>Victor Santana</h1>
+
+        <nav class="social-links" aria-label="Redes sociais">
+            <a
+                class="social-button"
+                href="https://www.linkedin.com/in/victor-santana-70a843284/"
+                target="_blank"
+                rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a
+                class="social-button"
+                href="https://github.com/VictorLSantana"
+                target="_blank"
+                rel="noopener noreferrer">
+                GitHub
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="portfolio-title">
+            Portfólio de Analytics Engineer
+        </h2>
+
+        <p class="subtitle">
+            Projetos e estudos na área de dados e tecnologia
+        </p>
+
+        <section class="projects" aria-label="Projetos do portfólio">
+
+            <a
+                class="project-card"
+                href="https://github.com/VictorLSantana/jogo-cobrina-redeNeural"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>Treinando Rede Neural no Jogo da Cobrinha</h3>
+            </a>
+
+            <a
+                class="project-card"
+                href="https://github.com/VictorLSantana/bitCoin-simulation"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>Mineração de Blocos</h3>
+            </a>
+
+            <a
+                class="project-card"
+                href="https://github.com/VictorLSantana/ETL-filmes"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>Pipeline ETL</h3>
+            </a>
+
+            <a
+                class="project-card"
+                href="https://github.com/VictorLSantana/simulacao-album-copa"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>Simulação do Álbum da Copa 2026</h3>
+            </a>
+
+            <a
+                class="project-card"
+                href="https://github.com/VictorLSantana/PNS2019_UF52"
+                target="_blank"
+                rel="noopener noreferrer">
+                <h3>Relatório sobre a PNS2019</h3>
+            </a>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Victor Santana</p>
+    </footer>
+
 </body>
 </html>
